@@ -1,0 +1,45 @@
+/home/felipe-zorro/semestre_8/digital2/comunication/bitstream_link32_tx/ensayo_esp_20261201_151540.log
+ANTES LINK32 ESP32 READY SELFTEST=PASS RX=0 LOST=0
+
+Jtag frequency : requested 3000000Hz -> real 3000000Hz
+ret 0
+index 0:
+	idcode 0x81b
+	manufacturer Gowin
+	family GW2A
+	model  GW2A(R)-18(C)
+	irlength 8
+
+write to ram
+Jtag frequency : requested 3000000Hz -> real 3000000Hz
+ret 0
+Parse file Parse /home/felipe-zorro/semestre_8/digital2/comunication/bitstream_link32_tx/build/link32_tx.fs: 
+Done
+DONE
+Erase SRAM Load SRAM 
+Load SRAM: [============                                      ] 22.71%
+
+Load SRAM: [=======================                           ] 45.42%
+
+Load SRAM: [===================================               ] 68.13%
+
+Load SRAM: [==============================================    ] 90.84%
+
+Load SRAM: [==================================================] 100.00%
+
+Done
+DONE
+
+DESPUES RX #1 0x12345678 OK
+RX #2 0x12345678 OK
+RX #3 0x12345678 OK
+RX #4 0x12345678 OK
+RX #5 0x12345678 OK
+RX #6 0x12345678 OK
+RX #7 0x12345678 OK
+RX #8 0x12345678 OK
+RX #9 0x12345678 OK
+RX #10 0x12345678 OK
+LINK32 ESP32 READY SELFTEST=PASS RX=10 LOST=0
+
+10/10 PASS
