@@ -1,0 +1,85 @@
+<mxfile host="Electron">
+  <diagram id="tb_serial_pingpong" name="tb_serial_pingpong">
+    <mxGraphModel dx="2458" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#333333;fontSize=20;fontStyle=1;" value="Testbench: serial_endpoint.v (Ping-Pong 32 bits)" vertex="1">
+          <mxGeometry height="48" width="1200" x="35" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#333333;fontSize=13;fontColor=#666666;" value="Desplazamiento MSB-first en flanco de subida de clk y muestreo en flanco de bajada con encadenamiento continuo (cs fijo en 1, sin selección de periférico)." vertex="1">
+          <mxGeometry height="40" width="1200" x="35" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#1a1a1a;rounded=1;arcSize=12;shadow=0;" value="1. Inicio y reset inicial&lt;br&gt;clk = 40 MHz | cs = 0 (reset asíncrono activo en bajo)&lt;br&gt;tx_active = 0 | bit_count = 0 | tx_bit_count = 0 | data_valid = 0" vertex="1">
+          <mxGeometry height="82" width="480" x="75" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="Habilitación (cs = 1 fijo) y primera carga (posedge clk)&lt;br&gt;Pulso inicial cs = 0 (reset) → cs = 1 permanente; al primer posedge clk:&lt;br&gt;tx_shift = tx_data | tx_active = 1 | tx expone tx_shift[31]" vertex="1">
+          <mxGeometry height="82" width="480" x="75" y="256" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="3. Desplazamiento TX (posedge clk)&lt;br&gt;Envía MSB actual (tx = cs &amp;amp;&amp;amp; tx_active ? tx_shift[31] : 0)&lt;br&gt;Desplaza tx_shift = {tx_shift[30:0], 1&#39;b0} | tx_bit_count++" vertex="1">
+          <mxGeometry height="82" width="480" x="75" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="3RpQMdC-cwMOt3gbdEqL-33" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="3RpQMdC-cwMOt3gbdEqL-31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="4. Muestreo RX (negedge clk)&lt;br&gt;data_valid = 0 | ingresa rx por LSB: rx_shift = {rx_shift[30:0], rx}&lt;br&gt;bit_count = bit_count + 1" vertex="1">
+          <mxGeometry height="82" width="480" x="75" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="5. Palabra completa (bit_count == 31)&lt;br&gt;En el 32° negedge clk: rx_data = {rx_shift[30:0], rx}&lt;br&gt;Activa data_valid = 1 y reinicia bit_count = 0" vertex="1">
+          <mxGeometry height="94" width="480" x="75" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="Encadenamiento continuo (sin bajar cs)&lt;br&gt;Manteniendo cs = 1: en el siguiente posedge clk recarga&lt;br&gt;tx_shift = tx_data (nueva palabra) y tx_bit_count = 0" vertex="1">
+          <mxGeometry height="86" width="460" x="-240" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="Intercambio Trama 2 (32 bits)&lt;br&gt;HOST envía 0x12345678 | GUEST envía 0x87654321&lt;br&gt;32 flancos de subida (TX) y 32 de bajada (RX)" vertex="1">
+          <mxGeometry height="86" width="460" x="-240" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1a1a1a;rounded=1;arcSize=6;" value="Comprobación de datos recibidos&lt;br&gt;HOST rx_data == 0x87654321 | GUEST rx_data == 0x12345678&lt;br&gt;Pulso data_valid = 1 confirmado en ambos endpoints" vertex="1">
+          <mxGeometry height="86" width="460" x="-240" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fontSize=15;whiteSpace=wrap;html=1;spacing=6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1a1a1a;rounded=1;arcSize=12;shadow=0;" value="PASS | serial_endpoint validado ($finish)&lt;br&gt;2 tramas consecutivas de 32 bits transferidas sin perder bits" vertex="1">
+          <mxGeometry height="80" width="460" x="-240" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="3RpQMdC-cwMOt3gbdEqL-31" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="si&lt;div&gt;&lt;br&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.4703" y="100" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="440" y="671.5" />
+              <mxPoint x="815" y="671.5" />
+              <mxPoint x="815" y="550" />
+            </Array>
+            <mxPoint x="559.9999999999986" y="671.4999999999998" as="sourcePoint" />
+            <mxPoint x="560" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="29" edge="1" parent="1" source="13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=6;html=1;endArrow=classic;fontSize=13;labelBackgroundColor=default;strokeColor=#555555;strokeWidth=1.2;" target="14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3RpQMdC-cwMOt3gbdEqL-34" edge="1" parent="1" source="3RpQMdC-cwMOt3gbdEqL-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3RpQMdC-cwMOt3gbdEqL-31" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="si bit_count&amp;lt;31&amp;nbsp;" vertex="1">
+          <mxGeometry height="94" width="250" x="190" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="3RpQMdC-cwMOt3gbdEqL-35" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.515;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
