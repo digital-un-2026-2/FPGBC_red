@@ -1,0 +1,496 @@
+<mxfile host="Electron">
+  <diagram name="Periférico Link32" id="link32">
+    <mxGraphModel dx="1621" dy="1079" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2280" pageHeight="3850" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=32;spacing=3;" value="LINK32   /   sala_transport + serial_endpoint" vertex="1">
+          <mxGeometry height="53" width="1850" x="168" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="fh" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=23;spacing=3;" value="1   FLUJO  ·  Un intercambio, visto desde el endpoint" vertex="1">
+          <mxGeometry height="40" width="850" x="168" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;;fontSize=17;spacing=3;" value="INIT  ·  ↓ core_cs&lt;br&gt;tx_active = 1'b0; bit_count = 5'd0&lt;br&gt;tx_bit_count = 5'd0; data_valid = 1'b0" vertex="1">
+          <mxGeometry height="75" width="320" x="415" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="arm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;;fontSize=17;spacing=3;" value="ARMED + ↑ SC: LD_A = 1&lt;br&gt;header_tx = full; si full, full = 1'b0" vertex="1">
+          <mxGeometry height="70" width="360" x="395" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;;fontSize=17;spacing=3;" value="HEADER · ¿falling de SC? Si no: esperar.&lt;br&gt;Si sí: header_rx = di_sync[1]; core_cs = 1'b1;&lt;br&gt;estado siguiente: BODY." vertex="1">
+          <mxGeometry height="75" width="360" x="395" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="up" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;;fontSize=15;spacing=3;" value="BODY · D1 · ↑ core_clk&lt;br&gt;¿!tx_active o tx_bit_count == 31?" vertex="1">
+          <mxGeometry height="85" width="350" x="400" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="load" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;;fontSize=17;spacing=3;" value="BODY · Cargar tx_shift = active_word&lt;br&gt;tx_bit_count = 5'd0; tx_active = 1'b1&lt;br&gt;LD_T=1, SH_T=0" vertex="1">
+          <mxGeometry height="87" width="335" x="172" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="shift" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;strokeColor=#A50040;;fontSize=17;spacing=3;" value="BODY · Desplazar tx_shift&lt;br&gt;{tx_shift[30:0], 1'b0}; incrementar tx_bit_count&lt;br&gt;LD_T=0, SH_T=1" vertex="1">
+          <mxGeometry height="87" width="335" x="637" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="rx" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;;fontSize=17;spacing=3;" value="BODY · Ambas ramas llegan aquí&lt;br&gt;↓ core_clk con tx_active: SH_R=1&lt;br&gt;rx_shift = {rx_shift[30:0], core_rx}" vertex="1">
+          <mxGeometry height="75" width="360" x="395" y="772" as="geometry" />
+        </mxCell>
+        <mxCell id="last" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fa6800;fontColor=#000000;strokeColor=#C73500;;fontSize=16;spacing=3;" value="D2 · ¿bit_count == 31?&lt;br&gt;(valor previo al flanco)" vertex="1">
+          <mxGeometry height="100" width="280" x="435" y="893" as="geometry" />
+        </mxCell>
+        <mxCell id="inc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;strokeColor=#A50040;;fontSize=17;spacing=3;" value="FIN_R = 0: bit_count = bit_count + 1&lt;br&gt;data_valid = 1'b0" vertex="1">
+          <mxGeometry height="78" width="300" x="180" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="publish" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;;fontSize=17;spacing=3;" value="FIN_R = 1: guardar concatenación en core_word&lt;br&gt;bit_count ← 0; data_valid ← 1" vertex="1">
+          <mxGeometry height="85" width="380" x="610" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="arm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="arm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hdr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="hdr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="up" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="rx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="last" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="up" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="load" value="sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="up" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="shift" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="load" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="rx" value="">
+          <mxGeometry relative="1" x="-0.3115" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="shift" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="rx" value="">
+          <mxGeometry relative="1" x="-0.3181" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="last" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="inc" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="last" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="publish" value="sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="up" value="siguiente ↑">
+          <mxGeometry relative="1" x="-0.2532" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="1079" />
+              <mxPoint x="110" y="470" />
+              <mxPoint x="575" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fn" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=15;spacing=3;" value="La comparación y la captura usan el mismo flanco. El bit final no se pierde." vertex="1">
+          <mxGeometry height="58" width="420" x="608" y="1136" as="geometry" />
+        </mxCell>
+        <mxCell id="sh" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=23;spacing=3;" value="4   MÁQUINA DE ESTADOS  ·  state[2:0], en ↑ clk_sys" vertex="1">
+          <mxGeometry height="40" width="980" x="1120" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;;fontSize=16;spacing=3;" value="WAIT_GAP · 3'b000&lt;br&gt;─────────&lt;br&gt;Sin escritura de trama.&lt;br&gt;Esperar pausa baja." vertex="1">
+          <mxGeometry height="222" width="222" x="1140" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;;fontSize=16;spacing=3;" value="ARMED · 3'b001&lt;br&gt;─────────&lt;br&gt;↑ SC: LD_A = 1&lt;br&gt;header_tx = full" vertex="1">
+          <mxGeometry height="222" width="222" x="1480" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;;fontSize=16;spacing=3;" value="HEADER · 3'b010&lt;br&gt;─────────&lt;br&gt;Sin bajada: esperar.&lt;br&gt;Con bajada: capturar&lt;br&gt;presencia y pasar a BODY." vertex="1">
+          <mxGeometry height="222" width="222" x="1820" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;;fontSize=16;spacing=3;" value="BODY · 3'b011&lt;br&gt;─────────&lt;br&gt;↑: req = 1'b1; SEL = 1'b1&lt;br&gt;↓: LD_BIT=1; req = 1'b0&lt;br&gt;core_valid: evaluar PUB" vertex="1">
+          <mxGeometry height="222" width="222" x="1820" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;;fontSize=16;spacing=3;" value="DONE · 3'b100&lt;br&gt;─────────&lt;br&gt;Sin escritura de trama.&lt;br&gt;Retener hasta la pausa." vertex="1">
+          <mxGeometry height="222" width="222" x="1424" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="s0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s1" value="pausa baja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s2" value="↑ SC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s3" value="falling de SC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s4" value="core_valid == 1'b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;strokeWidth=2;strokeColor=#222222;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="s1" value="pausa baja">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=16;spacing=3;" value="!enabled → WAIT_GAP. Si no hay reset ni pausa calificada, seguir las flechas de cada estado." vertex="1">
+          <mxGeometry height="48" width="1050" x="1140" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=18;spacing=3;" value="Prioridad global antes del case:&lt;br&gt;• quiet = 7'd0 en flanco; si no y quiet &amp;lt; 64: quiet = quiet + 1.&lt;br&gt;• Sin flanco y quiet previo == 63: SC bajo → ARMED; SC alto → WAIT_GAP.&lt;br&gt;• Si esto interrumpe HEADER o BODY: frame_loss = 1'b1.&lt;br&gt;&lt;br&gt;BODY + core_valid: si header_rx == 1'b0 no publicar. Si hay presencia y espacio, rx_data = core_word y rx_valid = 1'b1. Si rx_valid &amp;amp;&amp;amp; !rx_ready, conservar el dato y activar overflow." vertex="1">
+          <mxGeometry height="225" width="930" x="1140" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="clk" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=16;spacing=3;" value="SC no es core_clk: se detectan sus flancos en clk_sys. En BODY, show_body se activa al subir SC. core_clk = core_req en ↑ clk_sys; el endpoint desplaza usando esa réplica local." vertex="1">
+          <mxGeometry height="102" width="935" x="1140" y="1092" as="geometry" />
+        </mxCell>
+        <mxCell id="bh" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=23;spacing=3;" value="2   CAJA NEGRA" vertex="1">
+          <mxGeometry height="55" width="580" x="165" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="blk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0000CC;fontColor=#ffffff;strokeColor=#001DBC;;fontSize=25;spacing=3;" value="LINK32&lt;br&gt;sala_transport" vertex="1">
+          <mxGeometry height="485" width="335" x="367" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="dh" parent="1" style="text;html=1;whiteSpace=wrap;align=left;strokeColor=none;fillColor=none;;fontSize=23;spacing=3;" value="3   DATAPATH  ·  Datos ↓    |    Control → registro ← control" vertex="1">
+          <mxGeometry height="52" width="990" x="1040" y="1194" as="geometry" />
+        </mxCell>
+        <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0000CC;strokeColor=#001DBC;fontColor=#ffffff;;fontSize=17;spacing=3;" value="" vertex="1">
+          <mxGeometry height="950" width="1120" x="1030" y="1283" as="geometry" />
+        </mxCell>
+        <mxCell id="decisionClave0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;spacing=6;fillColor=#e1f1df;strokeColor=#555555;" value="D1 · TX dentro de BODY&lt;br&gt;Sí: cargar tx_shift.&lt;br&gt;No: desplazar tx_shift.&lt;br&gt;Ninguna rama termina la trama." vertex="1">
+          <mxGeometry height="104" width="295" x="1120" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="decisionClave1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=17;spacing=6;fillColor=#ffead4;strokeColor=#555555;" value="D2 · RX dentro de BODY&lt;br&gt;No: incrementar bit_count.&lt;br&gt;Sí: guardar el último bit y activar data_valid (= core_valid). La FSM detecta esa señal en clk_sys." vertex="1">
+          <mxGeometry height="158" width="295" x="1120" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="body-retiene" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;endArrow=block;html=0;strokeWidth=2;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;entryX=1;entryY=0.68;exitPerimeter=1;entryPerimeter=1;" target="s3" value="core_valid == 1'b0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2150" y="661" />
+              <mxPoint x="2150" y="741" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bbheadin" parent="1" style="rounded=0;html=0;fillColor=#0000CC;fontColor=#ffffff;fontSize=20;" value="ENTRADAS   /   señal · función · origen → destino" vertex="1">
+          <mxGeometry height="52" width="975" x="158" y="2260" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin0" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="clk_sys" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin0wire" edge="1" parent="1" source="bbin0" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.07835051546391752;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin0note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="clk_sys  ·  Reloj local&#10;Divisor local → registros del transporte. No es el reloj SC del cable." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2315" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="rst" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin1wire" edge="1" parent="1" source="bbin1" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.18144329896907216;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin1note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="rst  ·  Reinicio activo en 1&#10;Lógica de reset del top → generador de SC y control del transporte." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2377" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin2" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="grant[1:0]" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin2wire" edge="1" parent="1" source="bbin2" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.2845360824742268;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin2note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="grant[1:0]  ·  Selección del rol&#10;Top → control: 01 HOST, 10 GUEST; otros valores deshabilitan el módulo." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2439" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin3" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="sc_in" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin3wire" edge="1" parent="1" source="bbin3" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.38762886597938145;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin3note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="sc_in  ·  Reloj que llega del cable&#10;SC del conector → sincronizador del GUEST. El HOST observa sc_out internamente." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2501" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin4" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="data_in" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin4wire" edge="1" parent="1" source="bbin4" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.49072164948453606;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin4note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="data_in  ·  Bit serie recibido&#10;SI de la placa → di_sync → receptor de cabecera y datos." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2563" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin5" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="tx_data[31:0]" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin5wire" edge="1" parent="1" source="bbin5" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.5938144329896907;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin5note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="tx_data[31:0]  ·  Palabra por transmitir&#10;Productor local → registro pending cuando tx_valid y tx_ready están activos." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2625" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin6" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="tx_valid" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin6wire" edge="1" parent="1" source="bbin6" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.6969072164948453;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin6note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="tx_valid  ·  Oferta de palabra&#10;Productor local → control de carga del buzón TX." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin7" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="rx_ready" vertex="1">
+          <mxGeometry height="36" width="174" x="150" y="1670" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin7wire" edge="1" parent="1" source="bbin7" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;entryX=0;entryY=0.8;exitX=1;exitY=0.5;" target="blk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbin7note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="rx_ready  ·  Aceptación del consumidor&#10;Consumidor local → control RX; con rx_valid se consume la palabra." vertex="1">
+          <mxGeometry height="61" width="975" x="158" y="2749" as="geometry" />
+        </mxCell>
+        <mxCell id="bbheadout" parent="1" style="rounded=0;html=0;fillColor=#0000CC;fontColor=#ffffff;fontSize=20;" value="SALIDAS   /   señal · función · origen → destino" vertex="1">
+          <mxGeometry height="52" width="975" x="1174" y="2260" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout0" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="sc_out" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout0wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.07835051546391752;entryX=0;entryY=0.5;" target="bbout0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout0note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="sc_out  ·  Reloj generado&#10;Generador del HOST → top → pin SC, solo si sc_oe habilita la salida." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2315" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="sc_oe" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout1wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.18144329896907216;entryX=0;entryY=0.5;" target="bbout1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout1note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="sc_oe  ·  Permiso para conducir SC&#10;Decodificador de rol y reset → top: habilita el driver del HOST. No es el reloj." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2377" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout2" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="data_out" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout2wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.2845360824742268;entryX=0;entryY=0.5;" target="bbout2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout2note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="data_out  ·  Bit serie transmitido&#10;MUX de cabecera/dato → top → SO cuando data_oe está activo." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2439" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout3" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="data_oe" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout3wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.38762886597938145;entryX=0;entryY=0.5;" target="bbout3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout3note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="data_oe  ·  Permiso para conducir SO&#10;Lógica enabled → top: habilita el driver de datos en HOST y GUEST." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2501" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout4" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="tx_ready" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout4wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.49072164948453606;entryX=0;entryY=0.5;" target="bbout4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout4note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="tx_ready  ·  Espacio disponible&#10;Buzón TX (enabled y no lleno) → productor. No confirma recepción remota." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2563" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout5" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="rx_data[31:0]" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout5wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.5938144329896907;entryX=0;entryY=0.5;" target="bbout5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout5note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="rx_data[31:0]  ·  Palabra recibida&#10;Registro de salida RX → consumidor local. Leer cuando rx_valid esté activo." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2625" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout6" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="rx_valid" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout6wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.6969072164948453;entryX=0;entryY=0.5;" target="bbout6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout6note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="rx_valid  ·  Palabra disponible&#10;Control del buzón RX → consumidor; con rx_ready se acepta la entrega." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout7" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="overflow" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1670" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout7wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="bbout7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout7note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#ffffff;strokeColor=#BBC9D7;" value="overflow  ·  Desbordamiento RX&#10;Control RX → diagnóstico: llega un dato presente sin espacio; se conserva el anterior." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2749" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout8" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=18;" value="frame_loss" vertex="1">
+          <mxGeometry height="36" width="174" x="755" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout8wire" edge="1" parent="1" source="blk" style="edgeStyle=none;endArrow=block;endFill=1;strokeWidth=2;entryPerimeter=0;exitPerimeter=0;exitX=1;exitY=0.9030927835051547;entryX=0;entryY=0.5;" target="bbout8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bbout8note" parent="1" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fillColor=#EDF5FF;strokeColor=#BBC9D7;" value="frame_loss  ·  Trama interrumpida&#10;Control de pausa → diagnóstico: silencio calificado durante HEADER o BODY." vertex="1">
+          <mxGeometry height="61" width="975" x="1174" y="2811" as="geometry" />
+        </mxCell>
+        <mxCell id="bbexample" parent="1" style="text;html=0;whiteSpace=wrap;align=left;fontSize=17;" value="En el top de eco: rx_data vuelve a tx_data, rx_valid a tx_valid y tx_ready a rx_ready. overflow y frame_loss son salidas del periférico, pero ese top las deja sin conectar." vertex="1">
+          <mxGeometry height="62" width="1990" x="158" y="2877" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_tx" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="TX · tx_data[31:0]" vertex="1">
+          <mxGeometry height="42" width="220" x="1200" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_rx" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="RX · data_in" vertex="1">
+          <mxGeometry height="42" width="220" x="1740" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_p" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="pending[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1200" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_a" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="active_word[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1200" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_t" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="tx_shift[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1200" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_gate" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="core_tx = MSB si cs &amp;&amp;&#10;tx_active; si no, 0" vertex="1">
+          <mxGeometry height="52" width="210" x="1200" y="1615" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_mux" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="MUX · cabecera / cuerpo" vertex="1">
+          <mxGeometry height="52" width="210" x="1200" y="1750" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_di" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="di_sync[1:0] · 2 FF" vertex="1">
+          <mxGeometry height="52" width="210" x="1740" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_cr" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="core_rx" vertex="1">
+          <mxGeometry height="52" width="210" x="1740" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_cat" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="{rx_shift[30:0], core_rx}" vertex="1">
+          <mxGeometry height="52" width="210" x="1740" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_hold" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="rx_shift[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1580" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_word" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="core_word[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1870" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_out" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#161616;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="rx_data[31:0]" vertex="1">
+          <mxGeometry height="52" width="210" x="1870" y="1750" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_header" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="header_tx" vertex="1">
+          <mxGeometry height="40" width="140" x="1430" y="1668" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_outtx" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="↓ SO · data_out" vertex="1">
+          <mxGeometry height="48" width="210" x="1200" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_outrx" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="↓ rx_data al consumidor" vertex="1">
+          <mxGeometry height="48" width="210" x="1870" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line0" edge="1" parent="1" source="dp_tx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line1" edge="1" parent="1" source="dp_p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line2" edge="1" parent="1" source="dp_a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_t">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line3" edge="1" parent="1" source="dp_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line4" edge="1" parent="1" source="dp_di" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_cr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line5" edge="1" parent="1" source="dp_cr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line6" edge="1" parent="1" source="dp_word" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line7" edge="1" parent="1" source="dp_out" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_outrx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line8" edge="1" parent="1" source="dp_mux" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_outtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line9" edge="1" parent="1" source="dp_rx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_di">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line10" edge="1" parent="1" source="dp_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.35;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_mux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line11" edge="1" parent="1" source="dp_header" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.5;exitY=1;entryX=0.78;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_mux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line12" edge="1" parent="1" source="dp_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.25;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_hold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line13" edge="1" parent="1" source="dp_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.75;exitY=1;entryX=0.5;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_word">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line14" edge="1" parent="1" source="dp_hold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffffff;exitX=0.25;exitY=1;entryX=0.1;entryY=0;entryPerimeter=0;exitPerimeter=0;" target="dp_cat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1632.5" y="1704" />
+              <mxPoint x="1560" y="1704" />
+              <mxPoint x="1560" y="1514" />
+              <mxPoint x="1761" y="1514" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dp_ldp" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="LD_P" vertex="1">
+          <mxGeometry height="25" width="93" x="1060" y="1374" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line15" edge="1" parent="1" source="dp_ldp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_lda" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="LD_A" vertex="1">
+          <mxGeometry height="25" width="93" x="1060" y="1459" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line16" edge="1" parent="1" source="dp_lda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_ldt" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="LD_T" vertex="1">
+          <mxGeometry height="25" width="93" x="1060" y="1532" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line17" edge="1" parent="1" source="dp_ldt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.28;entryPerimeter=0;exitPerimeter=0;" target="dp_t">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_sht" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="SH_T" vertex="1">
+          <mxGeometry height="25" width="93" x="1060" y="1559" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line18" edge="1" parent="1" source="dp_sht" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.8;entryPerimeter=0;exitPerimeter=0;" target="dp_t">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_sel" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="show_body" vertex="1">
+          <mxGeometry height="25" width="93" x="1060" y="1764" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line19" edge="1" parent="1" source="dp_sel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_mux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_clk" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="↑ clk_sys" vertex="1">
+          <mxGeometry height="25" width="93" x="2000" y="1374" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line20" edge="1" parent="1" source="dp_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=0;exitY=0.5;entryX=1;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_di">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_ldbit" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="LD_BIT" vertex="1">
+          <mxGeometry height="25" width="93" x="2000" y="1459" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line21" edge="1" parent="1" source="dp_ldbit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=0;exitY=0.5;entryX=1;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_cr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_shr" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="SH_R" vertex="1">
+          <mxGeometry height="25" width="93" x="1457" y="1633" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line22" edge="1" parent="1" source="dp_shr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.3;entryPerimeter=0;exitPerimeter=0;" target="dp_hold">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_fin" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="FIN_R" vertex="1">
+          <mxGeometry height="25" width="93" x="2010" y="1695" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line23" edge="1" parent="1" source="dp_fin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=0;exitY=0.5;entryX=1;entryY=0.8;entryPerimeter=0;exitPerimeter=0;" target="dp_word">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_pub" parent="1" style="rounded=0;fillColor=#fff0ae;strokeColor=#e2b84b;fontColor=#111111;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="PUB" vertex="1">
+          <mxGeometry height="25" width="93" x="1740" y="1764" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_line24" edge="1" parent="1" source="dp_pub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=2;endArrow=block;strokeColor=#ffdf69;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;exitPerimeter=0;" target="dp_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_legend" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="Blanco: datos (entrada arriba, salida abajo). Amarillo: una flecha por mando.&#10;La rama de retorno de rx_shift lleva los 31 bits anteriores al concatenador." vertex="1">
+          <mxGeometry height="57" width="1065" x="1060" y="1905" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_rxcount" parent="1" style="rhombus;fillColor=#287846;strokeColor=#ffffff;fontColor=#ffffff;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="bit_count == 31&#10;último bit RX" vertex="1">
+          <mxGeometry height="76" width="242" x="1060" y="1985" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_txcount" parent="1" style="rhombus;fillColor=#287846;strokeColor=#ffffff;fontColor=#ffffff;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="tx_bit_count == 31&#10;recarga TX" vertex="1">
+          <mxGeometry height="76" width="242" x="1328" y="1985" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_time" parent="1" style="rhombus;fillColor=#287846;strokeColor=#ffffff;fontColor=#ffffff;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="timer == 23 / 191&#10;semiperiodo / pausa" vertex="1">
+          <mxGeometry height="76" width="242" x="1596" y="1985" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_pulse" parent="1" style="rhombus;fillColor=#287846;strokeColor=#ffffff;fontColor=#ffffff;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="pulses == 32&#10;última bajada SC" vertex="1">
+          <mxGeometry height="76" width="242" x="1864" y="1985" as="geometry" />
+        </mxCell>
+        <mxCell id="dp_comment" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#ffffff;align=center;html=0;whiteSpace=wrap;fontSize=16;verticalAlign=middle;" value="Comparadores de control (no forman parte del bus de datos). El HOST cuenta 33 bajadas: 1 de presencia y 32 de datos. Los contadores TX y RX del endpoint solo cuentan los bits de datos.&#10;Las condiciones que activan LD, SH, FIN_R y PUB se detallan en la matriz de control inferior." vertex="1">
+          <mxGeometry height="108" width="1060" x="1060" y="2088" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
