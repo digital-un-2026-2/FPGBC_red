@@ -1,6 +1,0 @@
-/home/felipe-zorro/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/python3.11/site-packages/apycula/bitmatrix.py:60: UserWarning: Numpy is not available, performance will be degraded.
-  warnings.warn("Numpy is not available, performance will be degraded.")
-/home/felipe-zorro/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/python3.11/site-packages/apycula/chipdb.py:241: UserWarning: Msgspec is not available, performance will be degraded.
-  warnings.warn("Msgspec is not available, performance will be degraded.")
-/home/felipe-zorro/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/python3.11/site-packages/apycula/crc16.py:19: UserWarning: fastcrc is not available, performance will be degraded.
-  warnings.warn("fastcrc is not available, performance will be degraded.")

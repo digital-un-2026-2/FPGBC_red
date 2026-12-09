@@ -1,0 +1,16 @@
+// Incluir dentro de cada módulo que decodifica state[3:0].
+localparam [3:0] INICIO = 4'd0,
+                 HDR_TX = 4'd1,
+                 CHECK_FULL = 4'd2,
+                 CLEAR_FULL = 4'd3,
+                 HDR_RX = 4'd4,
+                 INIT_BODY = 4'd5,
+                 BIT_RX = 4'd6,
+                 CHECK_LAST = 4'd7,
+                 NEXT_BIT = 4'd8,
+                 WORD_RX = 4'd9,
+                 CHECK_HDR = 4'd10,
+                 CHECK_FREE = 4'd11,
+                 STORE = 4'd12,
+                 OVERFLOW = 4'd13,
+                 END_FRAME = 4'd14;

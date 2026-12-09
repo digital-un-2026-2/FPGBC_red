@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Flujo de un intercambio" id="flujo">
-    <mxGraphModel dx="1225" dy="803" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4596" pageHeight="6300" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="2722" dy="1783" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4596" pageHeight="6300" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1584,7 +1584,7 @@
           <mxGeometry height="18" width="220" x="3560" y="1949" as="geometry" />
         </mxCell>
         <mxCell id="fsm15_t10" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;align=center;verticalAlign=middle;whiteSpace=nowrap;;fontColor=#000000;" value="rearmar en pausa baja" vertex="1">
-          <mxGeometry height="18" width="220" x="2250" y="580" as="geometry" />
+          <mxGeometry height="18" width="220" x="2220" y="580" as="geometry" />
         </mxCell>
         <mxCell id="fsm15_t11" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;align=left;verticalAlign=middle;whiteSpace=nowrap;fontStyle=1;;fontColor=#000000;" value="04   /   DIAGRAMA DE ESTADOS   ·   LINK32   ·   flujo de un intercambio de 32 bits" vertex="1">
           <mxGeometry height="40" width="2000" x="2326" y="56" as="geometry" />
