@@ -1,0 +1,12 @@
+[timestart] 0
+@28
+tb_fsm.clk
+tb_fsm.R
+tb_fsm.F
+@22
+tb_fsm.state[3:0]
+@30
+tb_fsm.dut.state_name[320:1]
+@28
+tb_fsm.E
+tb_fsm.T
