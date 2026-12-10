@@ -1,0 +1,77 @@
+build/placa_eco/eco_modular.fs: OK
+build/placa_eco/timing.json: OK
+placa_eco/board.cst: OK
+placa_eco/build.sh: OK
+placa_eco/eco_modular.v: OK
+placa_eco/tb.sv: OK
+rtl/control_buzones.v: OK
+rtl/control_entrada.v: OK
+rtl/control_rx.v: OK
+rtl/control_tx.v: OK
+rtl/decodificador_rol.v: OK
+rtl/detector_sc.v: OK
+rtl/generador_sc.v: OK
+rtl/link32_top.v: OK
+rtl/maquina_estados.v: OK
+rtl/mux_datos.v: OK
+rtl/puerta_tx.v: OK
+rtl/reg_active_word.v: OK
+rtl/reg_core_rx.v: OK
+rtl/reg_core_word.v: OK
+rtl/reg_diagnostico.v: OK
+rtl/reg_header_rx.v: OK
+rtl/reg_header_tx.v: OK
+rtl/reg_pending.v: OK
+rtl/reg_rx_data.v: OK
+rtl/reg_rx_shift.v: OK
+rtl/reg_tx_shift.v: OK
+rtl/rx_siguiente.v: OK
+rtl/sync_datos.v: OK
+rtl/estados.vh: OK
+
+Jtag frequency : requested 3000000Hz -> real 3000000Hz
+ret 0
+found 1 devices
+index 0:
+	idcode 0x81b
+	manufacturer Gowin
+	family GW2A
+	model  GW2A(R)-18(C)
+	irlength 8
+
+SYNC=1 GPIO27=Hi-Z CHECKED=0/10
+
+write to ram
+Jtag frequency : requested 3000000Hz -> real 3000000Hz
+ret 0
+Parse file Parse /home/felipe-zorro/semestre_8/digital2/comunication/FPGBC_red/link32_modular/build/placa_eco/eco_modular.fs: 
+Done
+DONE
+Erase SRAM Load SRAM Load SRAM: [============                                      ] 22.71%
+Load SRAM: [=======================                           ] 45.42%
+Load SRAM: [===================================               ] 68.13%
+Load SRAM: [==============================================    ] 90.84%
+Load SRAM: [==================================================] 100.00%
+
+Done
+DONE
+
+SYNC=1 GPIO27=Hi-Z CHECKED=0/10
+
+START ACCEPTED
+ECHO #1 expected=81234567 got=81234567 OK
+ECHO #2 expected=1F5ABF20 got=1F5ABF20 OK
+ECHO #3 expected=BD9238D9 got=BD9238D9 OK
+ECHO #4 expected=5BC9B292 got=5BC9B292 OK
+ECHO #5 expected=FA012C4B got=FA012C4B OK
+ECHO #6 expected=9838A604 got=9838A604 OK
+ECHO #7 expected=36701FBD got=36701FBD OK
+ECHO #8 expected=D4A79976 got=D4A79976 OK
+ECHO #9 expected=72DF132F got=72DF132F OK
+ECHO #10 expected=11168CE8 got=11168CE8 OK
+RESULT PASS TX=10 CHECKED=10/10 GPIO27=Hi-Z
+
+STOPPED GPIO27=Hi-Z
+SYNC=1 GPIO27=Hi-Z CHECKED=10/10
+
+Verificación independiente: 10/10 en orden, GPIO27 liberado.

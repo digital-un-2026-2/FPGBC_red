@@ -1,0 +1,4 @@
+/build/
+*.vcd
+*.drawio.bkp
+__pycache__/
