@@ -28,7 +28,7 @@ Rama local: `feat/uart-link32`. No se hizo push.
 - `make test` del LINK32: PASS (FSM, enlace completo, buzones).
 - `make synth` del LINK32: 0 problemas; `make uart_synth`: sintetiza `uart_top`.
 - Imagen v9 cargada en las dos placas: bitstream 907,418 bytes, CRC32 `0xA608E8D0`, estado=2.
-- Ojo: con build limpio en esta máquina `make uart_sim`/`make uart_post` se colgaron en el banco (también con el zip v9 y con HEAD en un worktree); los PASA de arriba corresponden a builds calientes. La síntesis y la carga v9 son sólidas. Ver la nota Obsidian `FPGBC_red/UART_Local_2026-12-13_Repaso`.
+- Ojo: con build limpio en esta máquina `make uart_sim`/`make uart_post` se colgaron en el banco (también con el zip v9 y con HEAD en un worktree); los PASA de arriba corresponden a builds calientes. La síntesis y la carga v9 son sólidas. Ver [UART_Repaso_2026-12-13](UART_Repaso_2026-12-13.md) y la nota Obsidian `FPGBC_red/UART_Local_2026-12-13_Repaso`.
 
 ## Pendiente
 
