@@ -113,4 +113,4 @@ El banco también comprueba la forma de onda 8N1 con un emisor ideal, la regla d
 
 ## Diagrama
 
-El flujo y los datapath están en `diagramas/UART_diagrama.drawio` y las capturas en `UART_1_flujo.png` a `UART_4_estados.png`. El desplazamiento está anotado como `q<<1` y el contador como `bit_count`, siguiendo la corrección del diagrama.
+El flujo y los datapath están en `diagramas/UART_diagrama.drawio` y las capturas en `UART_1_flujo.png` a `UART_4_estados.png`. El diagrama anota `q<<1` y `bit_count`; el RTL implementa el orden LSB-first desplazando a la derecha (`shift_tx`/`shift_rx`) y usa `bit_count[3]` como `ultimo`. Ver la nota de repaso `FPGBC_red/UART_Local_2026-12-13_Repaso` en Obsidian para las diferencias y la evidencia.
