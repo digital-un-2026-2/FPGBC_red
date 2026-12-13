@@ -2,7 +2,7 @@
 `default_nettype none
 // Top estructural LINK32. HOST produce SC; la MC y el datapath usan exclusivamente clk_sys.
 module link32_top #(
-    parameter integer HALF=24, GAP=192, QUIET=64
+    parameter integer HALF=24, GAP=192, QUIET=64, FILTRO=0
 ) (
     input clk_sys, rst, input [1:0] grant, input sc_in, data_in, output sc_out, sc_oe, data_out, data_oe, input [31:0] tx_data, input tx_valid, output tx_ready, output [31:0] rx_data, output rx_valid, input rx_ready, output overflow, frame_loss
 );
@@ -17,8 +17,12 @@ wire clear_local=!enabled, clear_core=!core_cs;
 
 decodificador_rol rol(.rst(rst),.grant(grant),.host(host),.enabled(enabled),.sc_oe(sc_oe),.data_oe(data_oe));
 generador_sc #(.HALF(HALF),.GAP(GAP)) reloj_cable(.clk(clk_sys),.rst(rst),.host(host),.sc_out(sc_out));
-detector_sc #(.QUIET(QUIET)) detector(.clk(clk_sys),.enabled(enabled),.host(host),.sc_out(sc_out),.sc_in(sc_in),.R(R),.F(F),.quiet(quiet),.low_gap(low_gap));
-sync_datos sincronizador(.clk(clk_sys),.rst(clear_local),.data_in(data_in),.di_sync(di_sync));
+wire sc_limpio, dato_limpio;
+// El dato se retrasa el doble que SC: se muestrea su valor anterior al flanco, aunque el otro extremo ya lo haya soltado.
+filtro_sc #(.FILTRO(2*FILTRO)) antirrebote_dato(.clk(clk_sys),.enabled(enabled),.d(data_in),.q(dato_limpio));
+filtro_sc #(.FILTRO(FILTRO)) antirrebote(.clk(clk_sys),.enabled(enabled),.d(sc_in),.q(sc_limpio));
+detector_sc #(.QUIET(QUIET)) detector(.clk(clk_sys),.enabled(enabled),.host(host),.sc_out(sc_out),.sc_in(sc_limpio),.R(R),.F(F),.quiet(quiet),.low_gap(low_gap));
+sync_datos sincronizador(.clk(clk_sys),.rst(clear_local),.data_in(dato_limpio),.di_sync(di_sync));
 maquina_estados mc(.clk(clk_sys),.enabled(enabled),.R(R),.F(F),.quiet(quiet),.low_gap(low_gap),.header_tx(header_tx),.header_rx(header_rx),.ultimo(ultimo),.space(space),.E(E),.state(state),.ld_a(ld_a),.ld_h(ld_h),.ld_bit(ld_bit),.show_body(show_body),.core_cs(core_cs),.pub(pub),.set_ov(set_ov),.set_loss(set_loss));
 control_entrada entrada(.clk(clk_sys),.enabled(enabled),.state(state),.E(E),.T(T));
 control_buzones buzones(.clk(clk_sys),.enabled(enabled),.tx_valid(tx_valid),.rx_ready(rx_ready),.ld_a(ld_a),.pub(pub),.full(full),.rx_valid(rx_valid),.tx_ready(tx_ready),.ld_p(ld_p),.space(space));
