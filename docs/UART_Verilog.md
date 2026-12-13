@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-13. Rama: `feat/uart-link32`.
 
-Este documento describe la implementación de UART que se usa en la imagen Pong v9 para comunicar dos FPGBC por el puerto Link. No usa SC: el HOST habilita la salida de datos y el GUEST recibe. El transporte es byte a byte, 8N1 a 38400 baudios.
+Este documento describe la implementación de UART que se usa en la imagen Pong final (`pong_1vs1_uartlink.fs`) para comunicar dos FPGBC por el puerto Link. No usa SC: el HOST habilita la salida de datos y el GUEST recibe. El transporte es byte a byte, 8N1 a 38400 baudios.
 
 ## Por qué UART
 
@@ -17,8 +17,8 @@ LINK32 necesita SC y un traductor con dos roles; el ensayo con SC tenía problem
 | `uart_link/rtl/fsm_rx.v` | Máquina de recepción; cambia en la subida de reloj. |
 | `uart_link/rtl/gen_baud.v` | Genera `fin_bit` y `medio_bit` con `DIV`. |
 | `uart_link/rtl/contador_bits.v` | `bit_count[3:0]` y `ultimo` (== 8). |
-| `uart_link/rtl/shift_tx.v` | Registro de desplazamiento de TX; carga o `q<<1`. |
-| `uart_link/rtl/shift_rx.v` | Registro de desplazamiento de RX; `q = (q<<1) | linea`. |
+| `uart_link/rtl/shift_tx.v` | Registro de desplazamiento de TX; carga o `q >> 1` con MSB=1. |
+| `uart_link/rtl/shift_rx.v` | Registro de desplazamiento de RX; `q = (q >> 1) | (linea << 7)`. |
 | `uart_link/rtl/salida_tx.v` | Forma la línea: inicio 0, datos, fin 1. |
 | `uart_link/rtl/sincronizador.v` | Doble flip-flop para RX. |
 | `uart_link/rtl/reg_error.v` | Ensambla `desborde` y `error_trama`. |
@@ -109,8 +109,8 @@ El banco también comprueba la forma de onda 8N1 con un emisor ideal, la regla d
 - La UART es 8N1 fijo; no soporta otros baudios ni formatos sin cambiar `DIV`/parámetros.
 - El RX no tiene FIFO propio: si el firmware no consume y la cola CSR está llena, se asienta `desborde`.
 - `error_trama` queda en 1 hasta reset; no se borra por byte.
-- La imagen v9 no usa sonido ni el protocolo LINK32/SC; el Pong debe ejecutarse en el modo 1 VS 1 y cable.
+- La imagen final no usa sonido ni el protocolo LINK32/SC; el Pong debe ejecutarse en el modo 1 VS 1 y cable.
 
 ## Diagrama
 
-El flujo y los datapath están en `diagramas/UART_diagrama.drawio` y las capturas en `UART_1_flujo.png` a `UART_4_estados.png`. El diagrama anota `q<<1` y `bit_count`; el RTL implementa el orden LSB-first desplazando a la derecha (`shift_tx`/`shift_rx`) y usa `bit_count[3]` como `ultimo`. Ver [UART_Repaso_2026-12-13](UART_Repaso_2026-12-13.md) para la correspondencia completa y la evidencia.
+El flujo y los datapath están en `diagramas/UART_diagrama.drawio` y las capturas en `UART_1_flujo.png` a `UART_4_estados.png`. El diagrama anota `q >> 1` con MSB=1 y `bit_count`; el RTL usa exactamente `q <= {1'b1, q[7:1]}` en TX y `q <= {linea, q[7:1]}` en RX, y `bit_count[3]` como `ultimo`. Ver [UART_Repaso_2026-12-13](UART_Repaso_2026-12-13.md) para la correspondencia completa y la evidencia.
