@@ -1,69 +1,42 @@
-TARGET = link32
-TOP = link32_top
-BUILD_DIR = build
-OBJS = $(addprefix rtl/,maquina_estados.v control_entrada.v)
-PER_OBJS = $(OBJS) $(addprefix rtl/,link32_top.v decodificador_rol.v generador_sc.v \
- filtro_sc.v detector_sc.v sync_datos.v control_buzones.v reg_diagnostico.v reg_pending.v \
- reg_active_word.v reg_header_tx.v control_tx.v reg_tx_shift.v puerta_tx.v mux_datos.v \
- reg_header_rx.v reg_core_rx.v control_rx.v rx_siguiente.v reg_rx_shift.v reg_core_word.v reg_rx_data.v)
-UART_DIR = uart_link
-UART_RTL = $(wildcard $(UART_DIR)/rtl/*.v)
-UART_SIM = $(UART_DIR)/sim/tb_uart.v
-BENCH_FLAGS = -g2012 -Wall -DBENCH -Irtl
-GTKWAVE ?= gtkwave
+# UART del cable Link en Verilog.
+#   make sim    simula y debe terminar en PASA
+#   make ondas  simula y abre GTKWave
+#   make synth  sintetiza para la FPGA (Gowin) y cuenta recursos
+#   make post   repite la simulacion sobre las compuertas sintetizadas
+TOP    = uart_top
+DIV   ?= 1042
+B      = build
+RTL    = $(wildcard rtl/*.v)
+CELDAS = $(shell yosys-config --datdir 2>/dev/null)/gowin/cells_sim.v
 
-.PHONY: all sim sim_per test ondas svg synth clean uart_sim uart_synth uart_post uart_clean
+.PHONY: all sim ondas synth post clean
 all: sim
 
-# Banco unitario de la máquina de estados.
-sim: $(BUILD_DIR)/tb_fsm
-	cd $(BUILD_DIR) && vvp ./tb_fsm +ondas
-	$(GTKWAVE) $(BUILD_DIR)/fsm.vcd sim/fsm.gtkw
+sim: $(B)/tb_rapido $(B)/tb_lento
+	vvp $(B)/tb_rapido
+	vvp $(B)/tb_lento
 
-# Periférico completo: dos instancias HOST / GUEST.
-sim_per: ondas
-	$(GTKWAVE) $(BUILD_DIR)/$(TARGET).vcd sim/link32.gtkw
+# La otra consola 2 % mas rapida y 2 % mas lenta
+$(B)/tb_rapido: $(RTL) sim/tb_uart.v Makefile | $(B)
+	iverilog -g2012 -Wall -Ptb_uart.DIV=$(DIV) -Ptb_uart.DESVIO=0.98 -s tb_uart -o $@ sim/tb_uart.v $(RTL)
+$(B)/tb_lento: $(RTL) sim/tb_uart.v Makefile | $(B)
+	iverilog -g2012 -Wall -Ptb_uart.DIV=$(DIV) -Ptb_uart.DESVIO=1.02 -s tb_uart -o $@ sim/tb_uart.v $(RTL)
 
-ondas: $(BUILD_DIR)/tb
-	cd $(BUILD_DIR) && vvp ./tb +ondas
+ondas: $(B)/tb_lento
+	cd $(B) && vvp tb_lento +ondas && gtkwave uart.vcd
 
-$(BUILD_DIR)/tb_fsm: sim/tb_fsm.v $(OBJS) rtl/estados.vh Makefile | $(BUILD_DIR)
-	iverilog $(BENCH_FLAGS) -s tb_fsm -o $@ $< $(OBJS)
-$(BUILD_DIR)/tb: sim/tb_link32.v $(PER_OBJS) rtl/estados.vh Makefile | $(BUILD_DIR)
-	iverilog $(BENCH_FLAGS) -s tb_link32 -o $@ $< $(PER_OBJS)
-$(BUILD_DIR)/tb_buzon: sim/tb_buzon.v $(PER_OBJS) rtl/estados.vh Makefile | $(BUILD_DIR)
-	iverilog $(BENCH_FLAGS) -s tb_buzon -o $@ $< $(PER_OBJS)
+synth: $(B)/sintesis.v
+$(B)/sintesis.v: $(RTL) Makefile | $(B)
+	yosys -q -l $(B)/yosys.log -p 'read_verilog $(RTL); chparam -set DIV $(DIV) $(TOP); synth_gowin -top $(TOP) -noiopads; check -assert; tee -o $(B)/recursos.txt stat; write_verilog -noattr $@'
+	cat $(B)/recursos.txt
 
-test: $(BUILD_DIR)/tb_fsm $(BUILD_DIR)/tb $(BUILD_DIR)/tb_buzon
-	vvp $(BUILD_DIR)/tb_fsm
-	vvp $(BUILD_DIR)/tb
-	vvp $(BUILD_DIR)/tb_buzon
+# El modulo ya sintetizado tiene DIV fijo: se quita el parametro del banco
+post: $(B)/sintesis.v
+	sed 's/uart_top #(.DIV(DIV))/uart_top/' sim/tb_uart.v > $(B)/tb_post.v
+	iverilog -g2012 -DPOST -Ptb_uart.DIV=$(DIV) -s tb_uart -o $(B)/tb_post $(B)/tb_post.v $(B)/sintesis.v $(CELDAS)
+	vvp $(B)/tb_post
 
-# UART del cable en Verilog: simulacion, sintetizacion y post-sintesis.
-uart_sim: $(UART_RTL) $(UART_SIM)
-	$(MAKE) -C $(UART_DIR) sim
-
-uart_synth: $(UART_RTL)
-	$(MAKE) -C $(UART_DIR) synth
-
-uart_post: $(UART_RTL)
-	$(MAKE) -C $(UART_DIR) post
-
-uart_clean:
-	$(MAKE) -C $(UART_DIR) clean
-
-# Sin -DBENCH: el decodificador de nombres no existe en hardware.
-svg: $(BUILD_DIR)/$(TARGET).svg $(BUILD_DIR)/$(TARGET)_flat.svg
-$(BUILD_DIR)/$(TARGET).json: $(PER_OBJS) rtl/estados.vh Makefile | $(BUILD_DIR)
-	yosys -Q -l $(BUILD_DIR)/svg.log -p 'read_verilog -Irtl $(PER_OBJS); prep -top $(TOP); write_json $@'
-$(BUILD_DIR)/$(TARGET)_flat.json: $(PER_OBJS) rtl/estados.vh Makefile | $(BUILD_DIR)
-	yosys -Q -l $(BUILD_DIR)/svg_flat.log -p 'read_verilog -Irtl $(PER_OBJS); prep -top $(TOP) -flatten; write_json $@'
-$(BUILD_DIR)/%.svg: $(BUILD_DIR)/%.json
-	netlistsvg $< -o $@
-synth: | $(BUILD_DIR)
-	yosys -Q -l $(BUILD_DIR)/yosys.log -p 'read_verilog -Irtl $(PER_OBJS); synth -top $(TOP); check -assert'
-$(BUILD_DIR):
+$(B):
 	mkdir -p $@
 clean:
-	$(MAKE) -C $(UART_DIR) clean
-	$(RM) -r -- $(BUILD_DIR)
+	$(RM) -r -- $(B)
