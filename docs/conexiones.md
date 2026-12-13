@@ -1,6 +1,6 @@
 # Puerto Link: FPGBC HOST ↔ ESP32
 
-Este cableado corresponde al ensayo de eco. Los números de la columna FPGA son pines del **chip Gowin**, no contactos de la clavija. SO y SI se nombran desde la FPGA. Véanse la [foto de conexiones](conexiones.jpeg) y las [restricciones usadas](../placa_eco/board.cst).
+Este cableado corresponde al ensayo de eco. Los números de la columna FPGA son pines del **chip Gowin**, no contactos de la clavija. SO y SI se nombran desde la FPGA. Véanse la [foto de conexiones](conexiones.jpeg) y las restricciones usadas (en el historial de Git).
 
 | Señal | Origen | Destino |
 |---|---|---|

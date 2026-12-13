@@ -4,12 +4,11 @@ Periférico del puerto Link de la FPGBC. Une dos consolas con una **UART 8N1 a 3
 
 | Carpeta | Contenido |
 |---|---|
-| [`uart_link/`](uart_link/) | **La UART**: `rtl/` (módulos), `sim/` (banco de pruebas) y `Makefile` |
+| `rtl/`, `sim/`, `Makefile` | **La UART**: módulos, banco de pruebas y comandos |
 | [`gateware/cores/link32_litex.py`](gateware/cores/link32_litex.py) | Conecta la UART al SoC LiteX: colas, registros CSR y pines |
 | [`firmware/`](firmware/) | Biblioteca en C para enviar y recibir bytes |
 | [`diagramas/`](diagramas/) | [Flujo, caja negra, datapath y estados](diagramas/UART_Diagrama.drawio) ([PNG](diagramas/UART_Diagrama.drawio.png)) |
 | [`docs/`](docs/) | [Descripción de la UART](docs/UART_Verilog.md), [Pong 1 VS 1](docs/PONG_1VS1_2026-12-13.md) y ensayos |
-| `rtl/`, `sim/`, `placa_eco/` | LINK32, el protocolo anterior con reloj SC |
 
 ## Cómo funciona
 
@@ -28,12 +27,12 @@ El cable cruza los datos: 2-3, 3-2 y 6-6. No unir VCC entre las placas.
 ## Probar la UART
 
 ```sh
-make uart_sim     # 256 bytes en cada sentido, relojes con ±2 %, ruido, trama mala, desborde y reset
-make uart_synth   # síntesis para Gowin (requiere yosys)
-make uart_post    # la misma simulación sobre las compuertas sintetizadas
+make sim     # 256 bytes en cada sentido, relojes con ±2 %, ruido, trama mala, desborde y reset
+make synth   # síntesis para Gowin (requiere yosys)
+make post    # la misma simulación sobre las compuertas sintetizadas
 ```
 
-Deben terminar en `PASA`. `uart_sim` tarda cerca de medio minuto y `uart_post` más de uno, sin mostrar avance: no está colgado. También se puede entrar a `uart_link/` y usar `make sim`, `make ondas`, `make synth` y `make post`.
+Deben terminar en `PASA`. `make sim` tarda cerca de medio minuto y `make post` más de uno, sin mostrar avance: no está colgado.
 
 ## Usarla en FPGBC_digital_UN
 
@@ -57,20 +56,4 @@ El atributo debe llamarse `link32`, porque el firmware usa los registros `CSR_LI
 | `status` | bit 0 = hay espacio para enviar, 1 = hay byte, 2 = desborde, 3 = trama mala |
 | `diag_rate`, `diag_level` | Pulsos por segundo y nivel de SC y de datos |
 
-`Link32Host(..., modo="link32")` selecciona el protocolo anterior. Entre dos FPGBC no funcionó: el reloj SC no llega a la otra consola y la causa física no se determinó.
 
-# LINK32 (protocolo anterior)
-
-Intercambia palabras de 32 bits. El HOST genera SC; cada trama lleva un bit de presencia y 32 bits, primero el más significativo. Está en [`rtl/link32_top.v`](rtl/link32_top.v) y se probó como HOST frente a una ESP32, con diez ecos físicos en orden: ver [conexiones](docs/conexiones.md).
-
-## Simular y ver las ondas
-
-Desde la raíz, con GNU Make, Icarus Verilog (`iverilog`, `vvp`) y GTKWave:
-
-```sh
-make test     # tres pruebas automáticas; no necesita pantalla
-make sim      # FSM aislada; nombre ASCII del estado actual
-make sim_per  # enlace completo entre HOST y GUEST
-```
-
-Los bancos y las dos vistas `.gtkw` están en `sim/`. Los VCD se generan en `build/`, no se versionan. Para abrir el enlace manualmente: `make ondas` y después `gtkwave build/link32.vcd sim/link32.gtkw`.

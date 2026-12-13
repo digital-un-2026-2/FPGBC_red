@@ -9,10 +9,10 @@ La UART 8N1 a 38400 y el adaptador `Link32Host` ya estaban en `9d3cf2c`. Los com
 
 ## Archivos
 
-- `uart_link/rtl/`: `uart_top`, `fsm_tx`, `fsm_rx`, `gen_baud`, `contador_bits`, `shift_tx`, `shift_rx`, `salida_tx`, `sincronizador`, `reg_error`.
-- `uart_link/sim/tb_uart.v`: banco de 256 bytes por sentido, dos relojes con ±2%, pico, trama mala, desborde y reset.
-- `uart_link/Makefile`: `sim`, `ondas`, `synth`, `post`.
-- `gateware/cores/link32_litex.py`: adaptador `Link32Host`, `Link32Queue` (64 B) y `UartVerilog`; selección con `modo`; CSR `role`, `diag_rate`, `diag_level`.
+- `rtl/`: `uart_top`, `fsm_tx`, `fsm_rx`, `gen_baud`, `contador_bits`, `shift_tx`, `shift_rx`, `salida_tx`, `sincronizador`, `reg_error`.
+- `sim/tb_uart.v`: banco de 256 bytes por sentido, dos relojes con ±2%, pico, trama mala, desborde y reset.
+- `Makefile`: `sim`, `ondas`, `synth`, `post`.
+- `gateware/cores/link32_litex.py`: adaptador `Link32Host`, `Link32Queue` (64 B) y `UartVerilog`; CSR `role`, `diag_rate`, `diag_level`.
 - `docs/UART_Verilog.md`: contrato, flancos, integración, pruebas y cableado.
 - `diagramas/UART_Diagrama.drawio` y `UART_Diagrama.drawio.png`.
 
@@ -41,8 +41,8 @@ La UART 8N1 a 38400 y el adaptador `Link32Host` ya estaban en `9d3cf2c`. Los com
 
 | Verificación | Resultado | Nivel |
 |---|---|---|
-| `make uart_synth` (Yosys/Gowin) | PASS: `uart_top`, 170 celdas, `check -assert` sin errores | síntesis |
-| `make uart_sim`/`uart_post` con build limpio | PASA (0.98/1.02, 256 bytes por sentido, pico, trama mala, desborde, reset). `uart_sim` tarda cerca de medio minuto y `uart_post` más de uno sin mostrar avance | simulación |
+| `make synth` (Yosys/Gowin) | PASS: `uart_top`, 170 celdas, `check -assert` sin errores | síntesis |
+| `make sim`/`make post` con build limpio | PASA (0.98/1.02, 256 bytes por sentido, pico, trama mala, desborde, reset). `make sim` tarda cerca de medio minuto y `make post` más de uno sin mostrar avance | simulación |
 | Imagen final cargada | bitstream 907,418 B, CRC32 `0xA608E8D0`; `.fs` 7,261,512 B, SHA-256 `17f6e204...1bd38b`; `estado=2` en ambas placas | carga SRAM |
 | Partida 1VS1 | Reportada por el usuario como perfecta; no la midió el agente | reportado |
 
