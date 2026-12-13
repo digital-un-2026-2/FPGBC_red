@@ -85,7 +85,7 @@ class UartVerilog(Module):
     """Instancia uart_link/rtl/uart_top.v: bytes 8N1 por los hilos de datos, sin SC."""
 
     def __init__(self, platform, sys_clk_freq, baud):
-        rtl = Path(__file__).resolve().parents[2] / 'uart_link' / 'rtl'
+        rtl = Path(__file__).resolve().parents[2] / 'rtl'
         for src in sorted(rtl.glob('*.v')):
             platform.add_source(str(src))
         self.tx, self.rx = Signal(reset=1), Signal(reset=1)
