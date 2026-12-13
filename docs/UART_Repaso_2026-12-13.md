@@ -1,6 +1,6 @@
 # Repaso UART 8N1 — nombres, drawio y evidencia (2026-12-13)
 
-> Repo `FPGBC_red` · rama `feat/uart-link32` · commits `3229d0c` (código) y `6ba75fd` (docs anteriores) · sin push.
+> Repo `FPGBC_red` · rama `feat/uart-link32` · commits `3229d0c` (código), `6ba75fd` y `c740163` (docs) · sin push.
 > Alcance: documentación para que quien tenga el repo pueda revisar la comunicación UART y replicarla. No reabre la integración de la imagen v9.
 
 ## Resumen
