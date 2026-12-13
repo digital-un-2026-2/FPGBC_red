@@ -1,64 +1,64 @@
 <mxfile host="Electron" pages="4">
   <diagram id="uart-flujo" name="Diagrama de flujo">
-    <mxGraphModel dx="968" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1750" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="2019" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1750" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="Dia2" value="&lt;b&gt;Envío (fsm_tx)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=24;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="150" y="20" width="10" height="20" as="geometry" />
+        <mxCell id="Dia2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=24;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="&lt;b&gt;Envío (fsm_tx)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="10" x="150" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="Dia3" value="REPOSO: la línea queda en 1&#xa;gen_baud detenido" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="80" width="440" height="76" as="geometry" />
+        <mxCell id="Dia3" parent="1" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="REPOSO: la línea queda en 1&#xa;gen_baud detenido" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="Dia4" value="¿tx_valid == 1?" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="330.0" y="210" width="300" height="104" as="geometry" />
+        <mxCell id="Dia4" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿tx_valid == 1?" vertex="1">
+          <mxGeometry height="104" width="300" x="330" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="Dia5" value="CARGAR: q = tx_data;  bit_count = 0&#xa;tx_ready = 1 durante un ciclo" style="rounded=0;arcSize=40;fillColor=#60a917;strokeColor=#60a917;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="370" width="440" height="76" as="geometry" />
+        <mxCell id="Dia5" parent="1" style="rounded=0;arcSize=40;fillColor=#60a917;strokeColor=#60a917;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="CARGAR: q = tx_data;  bit_count = 0&#xa;tx_ready = 1 durante un ciclo" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="370" as="geometry" />
         </mxCell>
-        <mxCell id="Dia6" value="INICIO: tx = 0&#xa;Esperar fin_bit" style="rounded=0;arcSize=40;fillColor=#1ba1e2;strokeColor=#1ba1e2;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="500" width="440" height="76" as="geometry" />
+        <mxCell id="Dia6" parent="1" style="rounded=0;arcSize=40;fillColor=#1ba1e2;strokeColor=#1ba1e2;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="INICIO: tx = 0&#xa;Esperar fin_bit" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="500" as="geometry" />
         </mxCell>
-        <mxCell id="Dia7" value="DATOS: tx = q[0]&#xa;Esperar fin_bit" style="rounded=0;arcSize=40;fillColor=#d80073;strokeColor=#d80073;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="630" width="440" height="76" as="geometry" />
+        <mxCell id="Dia7" parent="1" style="rounded=0;arcSize=40;fillColor=#d80073;strokeColor=#d80073;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="DATOS: tx = q[0]&#xa;Esperar fin_bit" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="630" as="geometry" />
         </mxCell>
-        <mxCell id="Dia8" value="DESPLAZAR: q&amp;gt;&amp;gt;1 (MSB=1);  bit_count = bit_count + 1" style="rounded=0;arcSize=40;fillColor=#e51400;strokeColor=#e51400;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="760" width="440" height="76" as="geometry" />
+        <mxCell id="Dia8" parent="1" style="rounded=0;arcSize=40;fillColor=#e51400;strokeColor=#e51400;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="DESPLAZAR: q&gt;&gt;1 (MSB=1);  bit_count = bit_count + 1" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="760" as="geometry" />
         </mxCell>
-        <mxCell id="Dia9" value="¿ultimo?&#xa;bit_count == 8" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="330.0" y="890" width="300" height="104" as="geometry" />
+        <mxCell id="Dia9" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿ultimo?&#xa;bit_count == 8" vertex="1">
+          <mxGeometry height="104" width="300" x="330" y="890" as="geometry" />
         </mxCell>
-        <mxCell id="Dia10" value="FIN: tx = 1&#xa;Esperar fin_bit" style="rounded=0;arcSize=40;fillColor=#007D78;strokeColor=#007D78;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="260.0" y="1060" width="440" height="76" as="geometry" />
+        <mxCell id="Dia10" parent="1" style="rounded=0;arcSize=40;fillColor=#007D78;strokeColor=#007D78;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="FIN: tx = 1&#xa;Esperar fin_bit" vertex="1">
+          <mxGeometry height="76" width="440" x="260" y="1060" as="geometry" />
         </mxCell>
-        <mxCell id="Dia11" value="Fin del byte: volver a REPOSO" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="310.0" y="1190" width="340" height="54" as="geometry" />
+        <mxCell id="Dia11" parent="1" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="Fin del byte: volver a REPOSO" vertex="1">
+          <mxGeometry height="54" width="340" x="310" y="1190" as="geometry" />
         </mxCell>
-        <mxCell id="Dia12" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia3" target="Dia4">
+        <mxCell id="Dia12" edge="1" parent="1" source="Dia3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia4" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia13" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia4" target="Dia5">
+        <mxCell id="Dia13" edge="1" parent="1" source="Dia4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia5" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia14" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia5" target="Dia6">
+        <mxCell id="Dia14" edge="1" parent="1" source="Dia5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia6" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia15" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia6" target="Dia7">
+        <mxCell id="Dia15" edge="1" parent="1" source="Dia6" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia16" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia7" target="Dia8">
+        <mxCell id="Dia16" edge="1" parent="1" source="Dia7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia8" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia17" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia8" target="Dia9">
+        <mxCell id="Dia17" edge="1" parent="1" source="Dia8" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia9" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia18" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia9" target="Dia10">
+        <mxCell id="Dia18" edge="1" parent="1" source="Dia9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia10" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia19" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia10" target="Dia11">
+        <mxCell id="Dia19" edge="1" parent="1" source="Dia10" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia11" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia20" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="Dia4" target="Dia3">
+        <mxCell id="Dia20" edge="1" parent="1" source="Dia4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="Dia3" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="190" y="262" />
@@ -66,13 +66,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia21" value="No" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="285.0" y="238" width="10" height="20" as="geometry" />
+        <mxCell id="Dia21" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No" vertex="1">
+          <mxGeometry height="20" width="10" x="285" y="238" as="geometry" />
         </mxCell>
-        <mxCell id="Dia22" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="500.0" y="332" width="10" height="20" as="geometry" />
+        <mxCell id="Dia22" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="500" y="332" as="geometry" />
         </mxCell>
-        <mxCell id="Dia23" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="Dia9" target="Dia7">
+        <mxCell id="Dia23" edge="1" parent="1" source="Dia9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="Dia7" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="780" y="942" />
@@ -80,82 +80,82 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia24" value="No" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="660.0" y="918" width="10" height="20" as="geometry" />
+        <mxCell id="Dia24" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No" vertex="1">
+          <mxGeometry height="20" width="10" x="660" y="918" as="geometry" />
         </mxCell>
-        <mxCell id="Dia25" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="500.0" y="1016" width="10" height="20" as="geometry" />
+        <mxCell id="Dia25" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="500" y="1016" as="geometry" />
         </mxCell>
-        <mxCell id="Dia26" value="&lt;b&gt;Recepción (fsm_rx)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=24;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1130" y="20" width="10" height="20" as="geometry" />
+        <mxCell id="Dia26" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=24;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="&lt;b&gt;Recepción (fsm_rx)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="10" x="1130" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="Dia27" value="REPOSO: esperar el bit de inicio&#xa;bit_count = 0;  gen_baud detenido" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1280.0" y="80" width="440" height="76" as="geometry" />
+        <mxCell id="Dia27" parent="1" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="REPOSO: esperar el bit de inicio&#xa;bit_count = 0;  gen_baud detenido" vertex="1">
+          <mxGeometry height="76" width="440" x="1280" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="Dia28" value="¿linea == 0?" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="1350.0" y="210" width="300" height="104" as="geometry" />
+        <mxCell id="Dia28" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿linea == 0?" vertex="1">
+          <mxGeometry height="104" width="300" x="1350" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="Dia29" value="INICIO: arranca gen_baud&#xa;Esperar medio_bit (centro del bit)" style="rounded=0;arcSize=40;fillColor=#1ba1e2;strokeColor=#1ba1e2;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1280.0" y="370" width="440" height="76" as="geometry" />
+        <mxCell id="Dia29" parent="1" style="rounded=0;arcSize=40;fillColor=#1ba1e2;strokeColor=#1ba1e2;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="INICIO: arranca gen_baud&#xa;Esperar medio_bit (centro del bit)" vertex="1">
+          <mxGeometry height="76" width="440" x="1280" y="370" as="geometry" />
         </mxCell>
-        <mxCell id="Dia30" value="¿linea sigue en 0?" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="1350.0" y="500" width="300" height="104" as="geometry" />
+        <mxCell id="Dia30" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿linea sigue en 0?" vertex="1">
+          <mxGeometry height="104" width="300" x="1350" y="500" as="geometry" />
         </mxCell>
-        <mxCell id="Dia31" value="DATOS: esperar medio_bit" style="rounded=0;arcSize=40;fillColor=#d80073;strokeColor=#d80073;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1280.0" y="660" width="440" height="76" as="geometry" />
+        <mxCell id="Dia31" parent="1" style="rounded=0;arcSize=40;fillColor=#d80073;strokeColor=#d80073;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="DATOS: esperar medio_bit" vertex="1">
+          <mxGeometry height="76" width="440" x="1280" y="660" as="geometry" />
         </mxCell>
-        <mxCell id="Dia32" value="MUESTRA: q = (q&amp;gt;&amp;gt;1) | (linea&amp;lt;&amp;lt;7);  bit_count = bit_count + 1" style="rounded=0;arcSize=40;fillColor=#e51400;strokeColor=#e51400;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1280.0" y="790" width="440" height="76" as="geometry" />
+        <mxCell id="Dia32" parent="1" style="rounded=0;arcSize=40;fillColor=#e51400;strokeColor=#e51400;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="MUESTRA: q = (q&amp;gt;&amp;gt;1) | (linea&amp;lt;&amp;lt;7);  bit_count = bit_count + 1" vertex="1">
+          <mxGeometry height="76" width="440" x="1280" y="790" as="geometry" />
         </mxCell>
-        <mxCell id="Dia33" value="¿ultimo?&#xa;bit_count == 8" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="1350.0" y="920" width="300" height="104" as="geometry" />
+        <mxCell id="Dia33" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿ultimo?&#xa;bit_count == 8" vertex="1">
+          <mxGeometry height="104" width="300" x="1350" y="920" as="geometry" />
         </mxCell>
-        <mxCell id="Dia34" value="FIN: esperar medio_bit&#xa;(centro del bit de fin)" style="rounded=0;arcSize=40;fillColor=#6a00ff;strokeColor=#6a00ff;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1280.0" y="1080" width="440" height="76" as="geometry" />
+        <mxCell id="Dia34" parent="1" style="rounded=0;arcSize=40;fillColor=#6a00ff;strokeColor=#6a00ff;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="FIN: esperar medio_bit&#xa;(centro del bit de fin)" vertex="1">
+          <mxGeometry height="76" width="440" x="1280" y="1080" as="geometry" />
         </mxCell>
-        <mxCell id="Dia35" value="¿linea == 1?" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="1350.0" y="1210" width="300" height="104" as="geometry" />
+        <mxCell id="Dia35" parent="1" style="rhombus;fillColor=#ffcd28;strokeColor=#d79b00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#000000;" value="¿linea == 1?" vertex="1">
+          <mxGeometry height="104" width="300" x="1350" y="1210" as="geometry" />
         </mxCell>
-        <mxCell id="Dia36" value="ENTREGAR: rx_valid = 1 durante un ciclo&#xa;Si rx_ready == 0: desborde = 1" style="rounded=0;arcSize=40;fillColor=#008a00;strokeColor=#008a00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1010.0" y="1370" width="440" height="76" as="geometry" />
+        <mxCell id="Dia36" parent="1" style="rounded=0;arcSize=40;fillColor=#008a00;strokeColor=#008a00;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="ENTREGAR: rx_valid = 1 durante un ciclo&#xa;Si rx_ready == 0: desborde = 1" vertex="1">
+          <mxGeometry height="76" width="440" x="1010" y="1370" as="geometry" />
         </mxCell>
-        <mxCell id="Dia37" value="ERROR: descartar el byte&#xa;error_trama = 1" style="rounded=0;arcSize=40;fillColor=#a20025;strokeColor=#a20025;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1590.0" y="1370" width="380" height="76" as="geometry" />
+        <mxCell id="Dia37" parent="1" style="rounded=0;arcSize=40;fillColor=#a20025;strokeColor=#a20025;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="ERROR: descartar el byte&#xa;error_trama = 1" vertex="1">
+          <mxGeometry height="76" width="380" x="1590" y="1370" as="geometry" />
         </mxCell>
-        <mxCell id="Dia38" value="ESPERA: hasta que linea == 1" style="rounded=0;arcSize=40;fillColor=#a0522d;strokeColor=#a0522d;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1590.0" y="1490" width="380" height="60" as="geometry" />
+        <mxCell id="Dia38" parent="1" style="rounded=0;arcSize=40;fillColor=#a0522d;strokeColor=#a0522d;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="ESPERA: hasta que linea == 1" vertex="1">
+          <mxGeometry height="60" width="380" x="1590" y="1490" as="geometry" />
         </mxCell>
-        <mxCell id="Dia39" value="Fin del byte: volver a REPOSO" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="1330.0" y="1620" width="340" height="54" as="geometry" />
+        <mxCell id="Dia39" parent="1" style="rounded=1;arcSize=40;fillColor=#164762;strokeColor=#164762;html=0;whiteSpace=wrap;fontSize=17;spacing=4;fontColor=#ffffff;" value="Fin del byte: volver a REPOSO" vertex="1">
+          <mxGeometry height="54" width="340" x="1330" y="1620" as="geometry" />
         </mxCell>
-        <mxCell id="Dia40" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia27" target="Dia28">
+        <mxCell id="Dia40" edge="1" parent="1" source="Dia27" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia28" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia41" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia28" target="Dia29">
+        <mxCell id="Dia41" edge="1" parent="1" source="Dia28" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia29" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia42" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia29" target="Dia30">
+        <mxCell id="Dia42" edge="1" parent="1" source="Dia29" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia30" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia43" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia30" target="Dia31">
+        <mxCell id="Dia43" edge="1" parent="1" source="Dia30" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia31" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia44" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia31" target="Dia32">
+        <mxCell id="Dia44" edge="1" parent="1" source="Dia31" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia32" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia45" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia32" target="Dia33">
+        <mxCell id="Dia45" edge="1" parent="1" source="Dia32" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia33" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia46" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia33" target="Dia34">
+        <mxCell id="Dia46" edge="1" parent="1" source="Dia33" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia34" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia47" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia34" target="Dia35">
+        <mxCell id="Dia47" edge="1" parent="1" source="Dia34" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia35" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia48" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia37" target="Dia38">
+        <mxCell id="Dia48" edge="1" parent="1" source="Dia37" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia38" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia49" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="Dia28" target="Dia27">
+        <mxCell id="Dia49" edge="1" parent="1" source="Dia28" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="Dia27" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1220" y="262" />
@@ -163,13 +163,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia50" value="No" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1310.0" y="238" width="10" height="20" as="geometry" />
+        <mxCell id="Dia50" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No" vertex="1">
+          <mxGeometry height="20" width="10" x="1310" y="238" as="geometry" />
         </mxCell>
-        <mxCell id="Dia51" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1520.0" y="332" width="10" height="20" as="geometry" />
+        <mxCell id="Dia51" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="1520" y="332" as="geometry" />
         </mxCell>
-        <mxCell id="Dia52" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="Dia30" target="Dia27">
+        <mxCell id="Dia52" edge="1" parent="1" source="Dia30" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0;entryY=0.25;" target="Dia27" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1160" y="552" />
@@ -177,13 +177,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia53" value="No: era ruido" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1257.0" y="528" width="10" height="20" as="geometry" />
+        <mxCell id="Dia53" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No: era ruido" vertex="1">
+          <mxGeometry height="20" width="10" x="1257" y="528" as="geometry" />
         </mxCell>
-        <mxCell id="Dia54" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1520.0" y="622" width="10" height="20" as="geometry" />
+        <mxCell id="Dia54" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="1520" y="622" as="geometry" />
         </mxCell>
-        <mxCell id="Dia55" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="Dia33" target="Dia31">
+        <mxCell id="Dia55" edge="1" parent="1" source="Dia33" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="Dia31" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1790" y="972" />
@@ -191,25 +191,25 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia56" value="No" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1680.0" y="948" width="10" height="20" as="geometry" />
+        <mxCell id="Dia56" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No" vertex="1">
+          <mxGeometry height="20" width="10" x="1680" y="948" as="geometry" />
         </mxCell>
-        <mxCell id="Dia57" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1520.0" y="1042" width="10" height="20" as="geometry" />
+        <mxCell id="Dia57" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="1520" y="1042" as="geometry" />
         </mxCell>
-        <mxCell id="Dia58" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia35" target="Dia36">
+        <mxCell id="Dia58" edge="1" parent="1" source="Dia35" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="Dia36" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia59" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia35" target="Dia37">
+        <mxCell id="Dia59" edge="1" parent="1" source="Dia35" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="Dia37" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Dia60" value="Sí" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1295.0" y="1238" width="10" height="20" as="geometry" />
+        <mxCell id="Dia60" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="Sí" vertex="1">
+          <mxGeometry height="20" width="10" x="1295" y="1238" as="geometry" />
         </mxCell>
-        <mxCell id="Dia61" value="No" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1695.0" y="1238" width="10" height="20" as="geometry" />
+        <mxCell id="Dia61" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=16;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="No" vertex="1">
+          <mxGeometry height="20" width="10" x="1695" y="1238" as="geometry" />
         </mxCell>
-        <mxCell id="Dia62" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia36" target="Dia39">
+        <mxCell id="Dia62" edge="1" parent="1" source="Dia36" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia39" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1230" y="1585" />
@@ -217,7 +217,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia63" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Dia38" target="Dia39">
+        <mxCell id="Dia63" edge="1" parent="1" source="Dia38" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeWidth=2;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Dia39" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1780" y="1585" />
@@ -225,17 +225,17 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia64" value="&lt;span style=&quot;font-size:16px&quot;&gt;Sincronizador de entrada · siempre activo&lt;br&gt;En cada bajada de clk:&lt;br&gt;previo = rx&lt;br&gt;q (linea) = valor anterior de previo&lt;/span&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;perimeter=cloudPerimeter;" vertex="1" parent="1">
-          <mxGeometry x="1850" y="330" width="400" height="230" as="geometry" />
+        <mxCell id="Dia64" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;perimeter=cloudPerimeter;" value="&lt;span style=&quot;font-size:16px&quot;&gt;Sincronizador de entrada · siempre activo&lt;br&gt;En cada bajada de clk:&lt;br&gt;previo = rx&lt;br&gt;q (linea) = valor anterior de previo&lt;/span&gt;" vertex="1">
+          <mxGeometry height="230" width="400" x="1850" y="330" as="geometry" />
         </mxCell>
-        <mxCell id="Dia65" value="" style="endArrow=classic;dashed=1;strokeColor=#B8A36A;html=1;" edge="1" parent="1">
+        <mxCell id="Dia65" edge="1" parent="1" style="endArrow=classic;dashed=1;strokeColor=#B8A36A;html=1;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1870" y="450" as="sourcePoint" />
             <mxPoint x="1722" y="425" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="Dia66" value="dato, no paso de flujo" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
-          <mxGeometry x="1795.0" y="390" width="10" height="20" as="geometry" />
+        <mxCell id="Dia66" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="dato, no paso de flujo" vertex="1">
+          <mxGeometry height="20" width="10" x="1795" y="390" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -383,11 +383,14 @@
         <mxCell id="Caj31" value="tx" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=21;align=left;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" vertex="1" parent="1">
           <mxGeometry x="1490" y="713" width="10" height="20" as="geometry" />
         </mxCell>
+        <mxCell id="RXNOTA" value="TX interno: q &gt;&gt; 1 (MSB=1)&#xa;RX interno: q = (q &gt;&gt; 1) | (linea &lt;&lt; 7)" style="rounded=0;whiteSpace=wrap;fillColor=#FFF3D7;strokeColor=#D79B00;fontSize=17;align=left;verticalAlign=middle;spacing=4;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="36" y="900" width="1900" height="70" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="uart-datapath" name="Datapath">
-    <mxGraphModel dx="608" dy="854" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2560" pageHeight="1640" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2560" pageHeight="1640" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -424,7 +427,7 @@
         <mxCell id="Dat10" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=13;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="fin_bit" vertex="1">
           <mxGeometry height="20" width="10" x="545" y="278" as="geometry" />
         </mxCell>
-        <mxCell id="Dat11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF6A00;strokeColor=#BBBBBB;fontColor=#000000;fontSize=14;align=center;verticalAlign=middle;strokeWidth=1;" value="&lt;b&gt;bit_count&lt;/b&gt; · bajada de clk&lt;br&gt;REG bit_count[3:0]&lt;br&gt;ultimo = (bit_count == 4'd8)" vertex="1">
+        <mxCell id="Dat11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF6A00;strokeColor=#BBBBBB;fontColor=#000000;fontSize=14;align=center;verticalAlign=middle;strokeWidth=1;" value="&lt;b&gt;bit_count&lt;/b&gt; · bajada de clk&lt;br&gt;REG bit_count[3:0]&lt;br&gt;ultimo = (bit_count == 4&#39;d8)" vertex="1">
           <mxGeometry height="120" width="270" x="240" y="460" as="geometry" />
         </mxCell>
         <mxCell id="Dat12" edge="1" parent="1" style="endArrow=classic;endSize=6;html=1;rounded=0;edgeStyle=none;strokeColor=#A9BFD0;strokeWidth=1.8;" value="">
@@ -804,7 +807,7 @@
         <mxCell id="Dat96" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=13;align=center;verticalAlign=middle;whiteSpace=nowrap;spacing=0;labelBackgroundColor=none;" value="medio_bit" vertex="1">
           <mxGeometry height="20" width="10" x="2365" y="278" as="geometry" />
         </mxCell>
-        <mxCell id="Dat97" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF6A00;strokeColor=#BBBBBB;fontColor=#000000;fontSize=14;align=center;verticalAlign=middle;strokeWidth=1;" value="&lt;b&gt;bit_count&lt;/b&gt; · bajada de clk&lt;br&gt;REG bit_count[3:0]&lt;br&gt;ultimo = (bit_count == 4'd8)" vertex="1">
+        <mxCell id="Dat97" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF6A00;strokeColor=#BBBBBB;fontColor=#000000;fontSize=14;align=center;verticalAlign=middle;strokeWidth=1;" value="&lt;b&gt;bit_count&lt;/b&gt; · bajada de clk&lt;br&gt;REG bit_count[3:0]&lt;br&gt;ultimo = (bit_count == 4&#39;d8)" vertex="1">
           <mxGeometry height="120" width="270" x="2060" y="460" as="geometry" />
         </mxCell>
         <mxCell id="Dat98" edge="1" parent="1" style="endArrow=classic;endSize=6;html=1;rounded=0;edgeStyle=none;strokeColor=#A9BFD0;strokeWidth=1.8;" value="">
