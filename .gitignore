@@ -1,4 +1,5 @@
 /build/
+/uart_link/build/
 *.vcd
 *.drawio.bkp
 __pycache__/
