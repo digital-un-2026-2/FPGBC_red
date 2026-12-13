@@ -1,8 +1,7 @@
 `timescale 1ns/1ps
 `default_nettype none
 // Cuenta los bits de datos. BAJADA. ultimo = ya pasaron los 8.
-// Se usa bit_count[3] en lugar de ==8 para seguir marcando ultimo si el
-// contador no se limpia exactamente en el byte siguiente (más tolerante).
+// bit_count[3] equivale a bit_count == 8: el contador se limpia antes de cada byte.
 module contador_bits (input wire clk, limpiar, contar, output wire ultimo);
 reg [3:0] bit_count;
 always @(negedge clk)

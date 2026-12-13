@@ -1,10 +1,8 @@
-"""Adaptador CSR de LINK32 modular; rol del puerto controlado por firmware."""
-import os
+"""Adaptador CSR del puerto Link: UART en Verilog (por defecto) o LINK32; rol controlado por firmware."""
 from pathlib import Path
 from migen import Array, Cat, ClockSignal, If, Instance, Module, Mux, ResetInserter, ResetSignal, Signal, TSTriple
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRStorage, CSRStatus
-from litex.soc.cores.uart import RS232PHYRX, RS232PHYTX
 
 
 class RoleControl(Module):
@@ -83,29 +81,8 @@ class Link32Queue(Module):
         ]
 
 
-class AsyncByteLink(Module):
-    """Bytes 8N1 por los hilos de datos, sin SC. Misma interfaz que link32_top hacia las colas."""
-
-    def __init__(self, sys_clk_freq, baud=9600):
-        self.tx, self.rx = Signal(reset=1), Signal(reset=1)
-        self.tx_data, self.rx_data = Signal(32), Signal(32)
-        self.tx_valid, self.tx_ready = Signal(), Signal()
-        self.rx_valid, self.overflow = Signal(), Signal()
-        self.rx_ready = Signal()
-        palabra = int(baud / sys_clk_freq * 2**32)
-        self.submodules.phy_tx = RS232PHYTX(self, palabra)
-        self.submodules.phy_rx = RS232PHYRX(self, palabra)
-        self.comb += [
-            self.phy_tx.sink.valid.eq(self.tx_valid), self.phy_tx.sink.data.eq(self.tx_data[:8]),
-            self.tx_ready.eq(self.phy_tx.sink.ready),
-            self.rx_valid.eq(self.phy_rx.source.valid), self.rx_data.eq(self.phy_rx.source.data),
-            self.phy_rx.source.ready.eq(self.rx_ready),
-        ]
-        self.sync += If(self.phy_rx.overflow, self.overflow.eq(1))
-
-
 class UartVerilog(Module):
-    """UART propia (uart_link/rtl/uart_top.v). Misma interfaz que AsyncByteLink."""
+    """Instancia uart_link/rtl/uart_top.v: bytes 8N1 por los hilos de datos, sin SC."""
 
     def __init__(self, platform, sys_clk_freq, baud):
         rtl = Path(__file__).resolve().parents[2] / 'uart_link' / 'rtl'
@@ -125,13 +102,16 @@ class UartVerilog(Module):
 
 
 class Link32Host(LiteXModule):
-    def __init__(self, platform, pads, sys_clk_freq):
-        rtl = Path(__file__).resolve().parents[2] / 'rtl'
-        if not (rtl / 'estados.vh').is_file():
-            raise FileNotFoundError(f'Falta el submódulo con el RTL modular: {rtl}')
-        platform.add_verilog_include_path(str(rtl))
-        for src in sorted(rtl.glob('*.v')):
-            platform.add_source(str(src))
+    """Puerto Link con colas de 64 bytes y CSR.
+
+    modo='uart' (por defecto): UART en Verilog, la versión probada entre dos FPGBC.
+    modo='link32': protocolo anterior con reloj SC (rtl/link32_top.v).
+    Arranca apagado: el firmware debe escribir role (1 o 2) antes de enviar o recibir.
+    """
+
+    def __init__(self, platform, pads, sys_clk_freq, modo='uart', baud=38400):
+        if modo not in ('uart', 'link32'):
+            raise ValueError(f"modo debe ser 'uart' o 'link32', no {modo!r}")
         self.tx_data = CSRStorage(32, name='tx_data')
         self.rx_data = CSRStatus(32, name='rx_data')
         self.status = CSRStatus(4, name='status')
@@ -167,18 +147,14 @@ class Link32Host(LiteXModule):
                 .Elif(ff[1] & ~ff[2] & (cuenta != 0xffff), cuenta.eq(cuenta + 1)),
             ]
             self.comb += [self.diag_rate.status[16*i:16*(i+1)].eq(tasa), self.diag_level.status[i].eq(ff[2])]
-        if os.environ.get('LINK_ASYNC') == '1':
-            # Variante sin reloj: SC nunca se conduce; GRANT solo habilita la salida de datos.
-            baud = int(os.environ.get('LINK_BAUD', '9600'))
-            if os.environ.get('LINK_VERILOG') == '1':
-                self.submodules.serie = UartVerilog(platform, sys_clk_freq, baud)
-                self.comb += loss.eq(self.serie.framing_error)
-            else:
-                self.submodules.serie = ResetInserter()(AsyncByteLink(sys_clk_freq, baud))
+        if modo == 'uart':
+            # SC nunca se conduce; las dos consolas envían y reciben con cualquier rol distinto de 0.
+            self.submodules.serie = UartVerilog(platform, sys_clk_freq, baud)
             self.comb += [
                 self.serie.reset.eq(ResetSignal() | self.role_control.reset),
                 sc.o.eq(0), sc.oe.eq(0),
                 so.o.eq(self.serie.tx), so.oe.eq(self.role_control.grant != 0),
+                loss.eq(self.serie.framing_error),
                 self.serie.rx.eq(pads.serial_in),
                 self.serie.tx_data.eq(self.queue.core_tx_data), self.serie.tx_valid.eq(self.queue.core_tx_valid),
                 self.queue.core_tx_ready.eq(self.serie.tx_ready),
@@ -186,6 +162,10 @@ class Link32Host(LiteXModule):
                 self.serie.rx_ready.eq(self.queue.core_rx_ready), overflow.eq(self.serie.overflow),
             ]
             return
+        rtl = Path(__file__).resolve().parents[2] / 'rtl'
+        platform.add_verilog_include_path(str(rtl))
+        for src in sorted(rtl.glob('*.v')):
+            platform.add_source(str(src))
         # Conservar los tiempos del ensayo físico (clk40 / 256), sin crear otro dominio.
         scale = max(1, round(float(sys_clk_freq) * 256 / 40_000_000))
         self.specials += Instance('link32_top', p_HALF=24*scale, p_GAP=192*scale, p_QUIET=64*scale,

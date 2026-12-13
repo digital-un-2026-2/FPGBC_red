@@ -1,8 +1,8 @@
 # UART 8N1 del cable Link en Verilog
 
-Fecha: 2026-12-13. Rama: `feat/uart-link32`.
+Fecha: 2026-12-13.
 
-Este documento describe la implementación de UART que se usa en la imagen Pong final (`pong_1vs1_uartlink.fs`) para comunicar dos FPGBC por el puerto Link. No usa SC: el HOST habilita la salida de datos y el GUEST recibe. El transporte es byte a byte, 8N1 a 38400 baudios.
+Este documento describe la implementación de UART que se usa en la imagen Pong final (`pong_1vs1_uartlink.fs`) para comunicar dos FPGBC por el puerto Link. No usa SC: las dos consolas envían y reciben a la vez. El transporte es byte a byte, 8N1 a 38400 baudios.
 
 ## Por qué UART
 
@@ -42,7 +42,6 @@ Puerto:
 Parámetros:
 
 - `DIV = 1042` para 40 MHz y 38400 baudios (`40e6/38400 = 1041.67`, redondeado).
-- `HALF = DIV/2`; `TIMER_W = 11/12`.
 
 Regla de flancos:
 
@@ -58,20 +57,11 @@ Regla de flancos:
 - `role` (CSRStorage 2, reset 0): `0=alta impedancia`, `1=HOST`, `2=GUEST`.
 - `diag_rate` y `diag_level` para diagnóstico.
 
-Con `LINK_ASYNC=1`:
-
-- `LINK_VERILOG=1`: se instancia `UartVerilog`, que añade `uart_link/rtl/*.v` con `platform.add_source` y crea `uart_top` con `p_DIV=round(sys_clk_freq/baud)`.
-- `LINK_VERILOG` no definido: se usa `AsyncByteLink` (UART de LiteX) para comparar.
-- `LINK_ASYNC` no definido: se usa `link32_top` clásico.
+`Link32Host` usa la UART por defecto, a 38400 baudios. Instancia `UartVerilog`, que añade `uart_link/rtl/*.v` y crea `uart_top` con `p_DIV=round(sys_clk_freq/baud)`. `modo="link32"` selecciona el protocolo anterior (`link32_top`).
 
 En modo UART, `sc.o`/`sc.oe` quedan en 0 y `so.oe` se habilita con `grant != 0`. El reset de la UART se activa con `ResetSignal() | role_control.reset`; al cambiar de rol se reinician la UART y las colas. Las colas `Link32Queue` tienen profundidad 64 y son las que conmutan CSR y UART; la UART en sí no tiene FIFO interno.
 
-Para compilar el SoC con esta rama:
-
-```sh
-export LINK_ASYNC=1 LINK_VERILOG=1 LINK_BAUD=38400
-# luego el comando de build habitual de FPGBC_digital_UN
-```
+Ver en el [README](../README.md) cómo instanciarlo en `FPGBC_digital_UN`.
 
 ## Pruebas
 
@@ -81,7 +71,7 @@ make uart_synth    # síntesis Gowin y cuenta de recursos
 make uart_post     # simulación sobre el netlist sintetizado
 ```
 
-Resultado del banco en esta rama (0.98 y 1.02 de desvío):
+Resultado del banco (0.98 y 1.02 de desvío):
 
 ```
 1. 256 bytes en cada sentido a la vez: A=256 B=256 forma=256
@@ -97,11 +87,11 @@ El banco también comprueba la forma de onda 8N1 con un emisor ideal, la regla d
 
 ## Cable y roles
 
-- TX de la placa: pin 27 (`serial_out`).
-- RX de la placa: pin 28 (`serial_in`).
-- GND: pin 6.
-- No conectar SC (pin 5), VCC (pin 1) ni OE (pin 29) entre placas. OE es local.
-- Un HOST y un GUEST; el firmware escribe `role` según el menú (`CREAR SALA` / `UNIRSE`).
+- TX de la placa: pin 27 de la FPGA (`serial_out`), contacto 3 del conector.
+- RX de la placa: pin 28 de la FPGA (`serial_in`), contacto 2.
+- GND: contacto 6.
+- No unir VCC (contacto 1) entre placas. SC (contacto 5) no se usa. OE (pin 29 de la FPGA) es local.
+- Cualquier `role` distinto de 0 enciende la UART. HOST y GUEST solo importan en el modo `link32`.
 - No unir VCC entre placas alimentadas por separado; sí GND.
 
 ## Limitaciones
@@ -113,4 +103,4 @@ El banco también comprueba la forma de onda 8N1 con un emisor ideal, la regla d
 
 ## Diagrama
 
-El flujo y los datapath están en `diagramas/UART_diagrama.drawio` y las capturas en `UART_1_flujo.png` a `UART_4_estados.png`. El diagrama anota `q >> 1` con MSB=1 y `bit_count`; el RTL usa exactamente `q <= {1'b1, q[7:1]}` en TX y `q <= {linea, q[7:1]}` en RX, y `bit_count[3]` como `ultimo`. Ver [UART_Repaso_2026-12-13](UART_Repaso_2026-12-13.md) para la correspondencia completa y la evidencia.
+`diagramas/UART_Diagrama.drawio` y `UART_Diagrama.drawio.png`. Ver [UART_Repaso_2026-12-13](UART_Repaso_2026-12-13.md) para la correspondencia con el RTL.

@@ -43,7 +43,7 @@ endtask
 // Regla de flancos: estados solo en la subida, datapath solo en la bajada
 reg vigilar = 0;
 always @(A.control_tx.estado or A.control_rx.estado) if (vigilar && clk_a !== 1) mal("estado fuera de la subida");
-always @(A.baud_tx.cuenta or A.baud_rx.cuenta or A.bits_tx.ultimo or A.bits_rx.ultimo or A.registro_tx.q or A.registro_rx.q or tx_a or A.r_linea)
+always @(A.baud_tx.cuenta or A.baud_rx.cuenta or A.bits_tx.bit_count or A.bits_rx.bit_count or A.registro_tx.q or A.registro_rx.q or tx_a or A.r_linea)
     if (vigilar && clk_a !== 0) mal("datapath fuera de la bajada");
 initial #1000 vigilar = 1;
 `endif
